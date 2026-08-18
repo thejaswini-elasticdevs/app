@@ -1,11 +1,8 @@
 defmodule InventoryproWeb.UserSettingsLive do
-  @moduledoc """
-  Pre-embedded (dormant) account settings: edit profile (name) + change password.
-  Lives at /users/settings behind authentication. Works out of the box; restyle
-  to match the app on activation. Do NOT regenerate the Accounts backend.
-  """
+  @moduledoc "Account settings for activated authentication."
   use InventoryproWeb, :live_view
 
+  import InventoryproWeb.AppComponents
   alias Inventorypro.Accounts
 
   @impl true
@@ -36,7 +33,6 @@ defmodule InventoryproWeb.UserSettingsLive do
   def handle_event("save_password", %{"current_password" => current, "user" => params}, socket) do
     case Accounts.update_user_password(socket.assigns.current_user, current, params) do
       {:ok, _user} ->
-        # Password change invalidates sessions — send them back to log in.
         {:noreply,
          socket
          |> put_flash(:info, "Password updated. Please log in again.")
@@ -50,35 +46,35 @@ defmodule InventoryproWeb.UserSettingsLive do
   @impl true
   def render(assigns) do
     ~H"""
-    <div class="mx-auto max-w-lg px-4 py-12">
-      <.header>
-        Account settings
-        <:subtitle>Manage your profile and password.</:subtitle>
-      </.header>
+    <.shell current_user={@current_user} flash={@flash}>
+      <div class="mx-auto max-w-3xl space-y-6">
+        <section class="rounded-3xl bg-[#1c1e54] p-6 text-white sm:p-8">
+          <p class="text-xs font-medium uppercase tracking-[0.18em] text-[#b9b9f9]">Account settings</p>
+          <h1 class="mt-3 text-4xl font-light tracking-[-0.9px]">Profile and password</h1>
+          <p class="mt-3 text-white/70">Keep your InventoryPro identity current for alerts, approvals and role access.</p>
+        </section>
 
-      <div class="app-card mt-6 p-6">
-        <h2 class="text-base font-semibold">Profile</h2>
-        <.form for={@profile_form} phx-submit="save_profile" class="mt-4">
-          <.input field={@profile_form[:name]} type="text" label="Name" />
-          <button type="submit" class="app-btn app-btn-primary mt-2">Save profile</button>
-        </.form>
-      </div>
+        <div class="grid gap-6 lg:grid-cols-2">
+          <section class="rounded-2xl border border-[#e3e8ee] bg-white p-6 shadow-sm">
+            <h2 class="text-2xl font-light tracking-[-0.4px]">Profile</h2>
+            <.form for={@profile_form} phx-submit="save_profile" class="mt-5 space-y-4">
+              <.input field={@profile_form[:name]} type="text" label="Name" />
+              <button type="submit" class="app-btn app-btn-primary rounded-full">Save profile</button>
+            </.form>
+          </section>
 
-      <div class="app-card mt-6 p-6">
-        <h2 class="text-base font-semibold">Change password</h2>
-        <.form for={@password_form} phx-submit="save_password" class="mt-4">
-          <.input name="current_password" value="" type="password" label="Current password" required />
-          <.input field={@password_form[:password]} type="password" label="New password" required />
-          <.input
-            field={@password_form[:password_confirmation]}
-            type="password"
-            label="Confirm new password"
-            required
-          />
-          <button type="submit" class="app-btn app-btn-primary mt-2">Update password</button>
-        </.form>
+          <section class="rounded-2xl border border-[#e3e8ee] bg-white p-6 shadow-sm">
+            <h2 class="text-2xl font-light tracking-[-0.4px]">Change password</h2>
+            <.form for={@password_form} phx-submit="save_password" class="mt-5 space-y-4">
+              <.input name="current_password" value="" type="password" label="Current password" required />
+              <.input field={@password_form[:password]} type="password" label="New password" required />
+              <.input field={@password_form[:password_confirmation]} type="password" label="Confirm new password" required />
+              <button type="submit" class="app-btn app-btn-primary rounded-full">Update password</button>
+            </.form>
+          </section>
+        </div>
       </div>
-    </div>
+    </.shell>
     """
   end
 end

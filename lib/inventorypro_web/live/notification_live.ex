@@ -1,18 +1,12 @@
 defmodule InventoryproWeb.NotificationLive do
-  @moduledoc """
-  Pre-embedded (dormant) notifications page at /notifications (auth-required).
-  Lists a user's in-app notifications and lets them mark items read. Works out of
-  the box; restyle on activation. Pair with `<.notification_bell>` in your nav
-  and `Notifications.notify/2` from your own events. Do NOT regenerate the backend.
-  """
+  @moduledoc "In-app notifications page."
   use InventoryproWeb, :live_view
 
+  import InventoryproWeb.AppComponents
   alias Inventorypro.Notifications
 
   @impl true
-  def mount(_params, _session, socket) do
-    {:ok, load(socket)}
-  end
+  def mount(_params, _session, socket), do: {:ok, load(socket)}
 
   @impl true
   def handle_event("read", %{"id" => id}, socket) do
@@ -29,61 +23,39 @@ defmodule InventoryproWeb.NotificationLive do
     {:noreply, load(socket)}
   end
 
-  defp load(socket) do
-    assign(
-      socket,
-      :notifications,
-      Notifications.list_for_user(socket.assigns.current_user.id)
-    )
-  end
+  defp load(socket), do: assign(socket, :notifications, Notifications.list_for_user(socket.assigns.current_user.id))
 
   @impl true
   def render(assigns) do
     ~H"""
-    <div class="mx-auto max-w-2xl px-4 py-10">
-      <.page_header title="Notifications">
-        <:actions>
-          <button type="button" phx-click="read_all" class="app-btn app-btn-soft">
-            Mark all read
-          </button>
-        </:actions>
-      </.page_header>
-
-      <.empty_state
-        :if={@notifications == []}
-        icon="hero-bell"
-        title="No notifications yet"
-        description="You're all caught up."
-      />
-
-      <ul :if={@notifications != []} class="space-y-2">
-        <li
-          :for={n <- @notifications}
-          class={[
-            "app-card flex items-start gap-3 p-4",
-            is_nil(n.read_at) && "border-l-4 border-l-slate-900"
-          ]}
-        >
-          <div class="flex-1">
-            <div class="flex items-center gap-2">
-              <p class="font-semibold">{n.title}</p>
-              <.badge :if={is_nil(n.read_at)} variant="info">New</.badge>
+    <.shell current_user={@current_user} flash={@flash}>
+      <div class="mx-auto max-w-3xl space-y-6">
+        <section class="rounded-3xl bg-[#1c1e54] p-6 text-white sm:p-8">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="text-xs font-medium uppercase tracking-[0.18em] text-[#b9b9f9]">Notifications</p>
+              <h1 class="mt-3 text-4xl font-light tracking-[-0.9px]">Operations feed</h1>
+              <p class="mt-3 text-white/70">Low-stock alerts, order approvals, and supplier events appear here.</p>
             </div>
-            <p :if={n.body} class="mt-0.5 text-sm text-current/70">{n.body}</p>
-            <p class="mt-1 text-xs text-current/50">{Fmt.relative(n.inserted_at)}</p>
+            <button type="button" phx-click="read_all" class="rounded-full bg-white px-4 py-2 text-sm font-medium text-[#533afd]">Mark all read</button>
           </div>
-          <button
-            :if={is_nil(n.read_at)}
-            type="button"
-            phx-click="read"
-            phx-value-id={n.id}
-            class="shrink-0 text-xs font-semibold text-slate-500 hover:underline"
-          >
-            Mark read
-          </button>
-        </li>
-      </ul>
-    </div>
+        </section>
+
+        <div :if={@notifications == []} class="rounded-2xl border border-dashed border-[#e3e8ee] bg-white p-10 text-center text-[#64748d]">You're all caught up.</div>
+        <ul :if={@notifications != []} class="space-y-3">
+          <li :for={n <- @notifications} class={["rounded-2xl border bg-white p-5 shadow-sm", is_nil(n.read_at) && "border-l-4 border-l-[#533afd] border-[#e3e8ee]" || "border-[#e3e8ee]"]}>
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p class="font-medium text-[#0d253d]">{n.title}</p>
+                <p :if={n.body} class="mt-1 text-sm text-[#64748d]">{n.body}</p>
+                <p class="mt-2 text-xs text-[#64748d]">{InventoryproWeb.Fmt.relative(n.inserted_at)}</p>
+              </div>
+              <button :if={is_nil(n.read_at)} type="button" phx-click="read" phx-value-id={n.id} class="shrink-0 rounded-full bg-[#f6f9fc] px-3 py-1 text-xs font-medium text-[#533afd]">Mark read</button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </.shell>
     """
   end
 end

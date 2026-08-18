@@ -1,68 +1,81 @@
 defmodule InventoryproWeb.AppComponents do
-  @moduledoc """
-  Pre-embedded (dormant) authenticated app chrome: a `shell/1` with a sticky
-  header, role-aware nav, a `@current_user` menu (settings + log out), flash, and
-  a content slot. Ships styled with the `.app-*` design system and compiles, but
-  nothing uses it until an app activates it. To ACTIVATE: wrap your authenticated
-  pages in `<AppComponents.shell current_user={@current_user} flash={@flash}>`,
-  fill the `:nav` slot with `<.link>`s to your routes, and restyle to taste. Do
-  NOT regenerate it.
-  """
+  @moduledoc "Authenticated InventoryPro app chrome."
   use Phoenix.Component
   use InventoryproWeb, :verified_routes
 
-  import InventoryproWeb.CoreComponents, only: [icon: 1, flash_group: 1]
+  import InventoryproWeb.CoreComponents, only: [flash_group: 1, icon: 1]
 
   attr :current_user, :map, default: nil
   attr :flash, :map, default: %{}
-  attr :title, :string, default: "App"
-  slot :nav, doc: "nav links for the header — provide a <.link> per destination"
+  attr :title, :string, default: "InventoryPro"
   slot :inner_block, required: true
 
   def shell(assigns) do
     ~H"""
-    <div class="min-h-screen bg-slate-50">
+    <div class="min-h-screen bg-[#f6f9fc] text-[#0d253d]" style="font-family: var(--font-brand);">
       <.flash_group flash={@flash} />
-      <header class="sticky top-0 z-20 border-b border-slate-200 bg-white">
-        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-          <div class="flex items-center gap-8">
-            <a href={~p"/"} class="flex items-center gap-2">
-              <span class="flex size-8 items-center justify-center rounded-lg bg-slate-900 text-white">
-                <.icon name="hero-bolt-solid" class="size-5" />
-              </span>
-              <span class="text-lg font-bold tracking-tight text-slate-900">{@title}</span>
-            </a>
-            <nav class="hidden items-center gap-1 md:flex">{render_slot(@nav)}</nav>
-          </div>
+      <header class="sticky top-0 z-30 border-b border-[#e3e8ee]/90 bg-white/90 backdrop-blur-xl">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+          <a href={~p"/dashboard"} class="flex items-center gap-3">
+            <span class="grid size-9 place-items-center rounded-xl bg-[#533afd] text-sm font-bold text-white shadow-lg shadow-indigo-500/20">IP</span>
+            <span class="hidden text-lg font-medium tracking-[-0.2px] text-[#0d253d] sm:block">{@title}</span>
+          </a>
 
-          <div :if={@current_user} class="flex items-center gap-3">
-            <span class="hidden text-sm text-slate-600 sm:block">{@current_user.email}</span>
-            <.link
-              href={~p"/users/settings"}
-              class="rounded-lg p-2 text-slate-500 hover:bg-slate-100"
-              title="Settings"
-            >
-              <.icon name="hero-cog-6-tooth" class="size-5" />
+          <nav class="hidden items-center gap-1 overflow-x-auto rounded-full border border-[#e3e8ee] bg-[#f6f9fc] p-1 text-sm font-medium text-[#64748d] lg:flex">
+            <.nav_item href={~p"/dashboard"} icon="hero-squares-2x2">Dashboard</.nav_item>
+            <.nav_item href={~p"/products"} icon="hero-cube">Products</.nav_item>
+            <.nav_item href={~p"/stock"} icon="hero-chart-bar-square">Stock</.nav_item>
+            <.nav_item href={~p"/suppliers"} icon="hero-truck">Suppliers</.nav_item>
+            <.nav_item href={~p"/purchase-orders"} icon="hero-clipboard-document-list">Orders</.nav_item>
+            <.nav_item href={~p"/reports"} icon="hero-presentation-chart-line">Reports</.nav_item>
+          </nav>
+
+          <div :if={@current_user} class="flex items-center gap-2">
+            <.link href={~p"/notifications"} class="grid size-10 place-items-center rounded-full border border-[#e3e8ee] bg-white text-[#64748d] hover:text-[#533afd]" title="Notifications">
+              <.icon name="hero-bell" class="size-5" />
             </.link>
-            <.link
-              href={~p"/users/log-out"}
-              method="delete"
-              class="rounded-lg p-2 text-slate-500 hover:bg-slate-100"
-              title="Log out"
-            >
+            <.link href={~p"/users/settings"} class="hidden rounded-full border border-[#e3e8ee] bg-white px-3 py-2 text-sm text-[#273951] sm:inline-flex">
+              {@current_user.name || @current_user.email}
+            </.link>
+            <.link href={~p"/users/log-out"} method="delete" class="grid size-10 place-items-center rounded-full bg-[#1c1e54] text-white" title="Log out">
               <.icon name="hero-arrow-right-on-rectangle" class="size-5" />
             </.link>
           </div>
-
-          <div :if={!@current_user} class="flex items-center gap-3 text-sm">
-            <.link href={~p"/users/log-in"} class="font-semibold text-slate-700">Log in</.link>
-            <.link href={~p"/users/register"} class="app-btn app-btn-primary">Get started</.link>
-          </div>
         </div>
+        <nav class="flex gap-2 overflow-x-auto border-t border-[#e3e8ee] px-4 py-2 text-sm text-[#64748d] lg:hidden">
+          <.mobile_nav href={~p"/dashboard"}>Dashboard</.mobile_nav>
+          <.mobile_nav href={~p"/products"}>Products</.mobile_nav>
+          <.mobile_nav href={~p"/stock"}>Stock</.mobile_nav>
+          <.mobile_nav href={~p"/suppliers"}>Suppliers</.mobile_nav>
+          <.mobile_nav href={~p"/purchase-orders"}>Orders</.mobile_nav>
+          <.mobile_nav href={~p"/reports"}>Reports</.mobile_nav>
+        </nav>
       </header>
 
-      <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6">{render_slot(@inner_block)}</main>
+      <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+        {render_slot(@inner_block)}
+      </main>
     </div>
+    """
+  end
+
+  attr :href, :string, required: true
+  attr :icon, :string, required: true
+  slot :inner_block, required: true
+  defp nav_item(assigns) do
+    ~H"""
+    <.link href={@href} class="inline-flex items-center gap-2 rounded-full px-3 py-2 transition hover:bg-white hover:text-[#533afd] hover:shadow-sm">
+      <.icon name={@icon} class="size-4" />
+      {render_slot(@inner_block)}
+    </.link>
+    """
+  end
+
+  attr :href, :string, required: true
+  slot :inner_block, required: true
+  defp mobile_nav(assigns) do
+    ~H"""
+    <.link href={@href} class="shrink-0 rounded-full border border-[#e3e8ee] bg-white px-3 py-2">{render_slot(@inner_block)}</.link>
     """
   end
 end

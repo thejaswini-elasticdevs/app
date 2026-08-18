@@ -11,6 +11,7 @@ defmodule InventoryproWeb.Router do
     plug :protect_from_forgery
     # Iframe-survival CSP override. See lib/inventorypro_web/plugs/iframe_csp.ex.
     plug InventoryproWeb.Plugs.IframeCsp
+    plug InventoryproWeb.Plugs.FetchCurrentUser
     # Pre-embedded auth: always assigns @current_user (nil when logged out).
     # Harmless when auth is unused; required once auth is activated.
     plug :fetch_current_user
@@ -22,6 +23,12 @@ defmodule InventoryproWeb.Router do
 
   scope "/", InventoryproWeb do
     pipe_through :browser
+
+    live "/login", LoginLive, :index
+
+    get "/auth/google", GoogleAuthController, :start
+    get "/auth/google/callback", GoogleAuthController, :callback
+    get "/auth/logout", GoogleAuthController, :logout
 
     get "/", PageController, :home
 
@@ -70,10 +77,16 @@ defmodule InventoryproWeb.Router do
 
     live_session :require_authenticated_user,
       on_mount: [{InventoryproWeb.UserAuth, :ensure_authenticated}] do
-      live "/users/settings", UserSettingsLive, :edit
       # Pre-embedded in-app notifications (DORMANT). Backed by Inventorypro.Notifications;
       # pair with <.notification_bell unread={…}> in your nav. Restyle on activation.
+      live "/users/settings", UserSettingsLive, :edit
       live "/notifications", NotificationLive, :index
+      live "/dashboard", DashboardLive, :index
+      live "/products", ProductsLive, :index
+      live "/stock", StockLive, :index
+      live "/suppliers", SuppliersLive, :index
+      live "/purchase-orders", PurchaseOrdersLive, :index
+      live "/reports", ReportsLive, :index
     end
   end
 

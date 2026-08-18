@@ -187,5 +187,5 @@ defmodule InventoryproWeb.UserAuth do
   defp maybe_store_return_to(conn), do: conn
 
   @doc "Where to send a user after login. Apps can override (e.g. /dashboard)."
-  def signed_in_path(_conn), do: ~p"/"
+  def signed_in_path(_conn), do: ~p"/dashboard"
 end

@@ -88,7 +88,7 @@ defmodule Inventorypro.Accounts do
   def admin_update_user(%User{} = user, attrs) do
     user
     |> Ecto.Changeset.cast(attrs, [:role, :name])
-    |> Ecto.Changeset.validate_inclusion(:role, ["user", "admin"])
+    |> Ecto.Changeset.validate_inclusion(:role, ["user", "admin", "manager", "warehouse_staff"])
     |> Repo.update()
   end
 
