@@ -1,13 +1,294 @@
-<style>
-@keyframes preview-spin {
-  to { transform: rotate(360deg); }
-}
-</style>
-<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#d1d5db;color:#111827;padding:24px;">
-  <div style="text-align:center;">
-    <div style="width:28px;height:28px;margin:0 auto 14px;border:3px solid rgba(17,24,39,0.25);border-top-color:#111827;border-radius:9999px;animation:preview-spin 0.8s linear infinite;"></div>
-    <h1 style="margin:0 0 8px 0;font-size:20px;font-weight:600;">Preview app is getting ready</h1>
-    <p style="margin:0 0 20px 0;font-size:13px;opacity:0.8;">Logen is preparing your environment. This page updates automatically.</p>
-    <p style="margin:0;font-size:12px;opacity:0.6;">If this page doesn't load within 5 minutes, <a href="/recover" style="color:#111827;font-weight:600;text-decoration:underline;">press Recover</a>.</p>
-  </div>
-</div>
+<main class="ip-page">
+  <section class="ip-hero" id="top">
+    <div class="ip-shell ip-hero-grid">
+      <div class="ip-hero-copy">
+        <a class="ip-eyebrow" href="#stock-tracking" aria-label="See stock tracking">
+          <span class="ip-eyebrow-dot"></span>
+          Live stock control for growing teams
+        </a>
+        <h1>Every SKU, supplier and order in one clear view.</h1>
+        <p class="ip-lede">
+          InventoryPro keeps stock levels, purchase orders, supplier lead times, and reorder points connected — so your team sees what needs attention before shelves go empty.
+        </p>
+        <form class="ip-signup" action="/users/register" method="get" aria-label="Start free with email">
+          <label class="ip-sr-only" for="hero-email">Work email</label>
+          <input id="hero-email" name="email" type="email" placeholder="ops@company.com" autocomplete="email" />
+          <button type="submit">Start free</button>
+        </form>
+        <div class="ip-auth-row" aria-label="Alternative sign-in options">
+          <a class="ip-google" href="/users/log-in">
+            <span aria-hidden="true">G</span>
+            Continue with Google
+          </a>
+          <a class="ip-secondary-link" href="#cta">Book a demo</a>
+        </div>
+        <p class="ip-trust-line">No credit card required · setup with sample inventory in under 4 minutes</p>
+      </div>
+
+      <div class="ip-hero-stage" aria-label="InventoryPro dashboard preview">
+        <div class="ip-float-card ip-float-alert">
+          <span class="ip-pulse-dot"></span>
+          <div>
+            <strong>37 SKUs below threshold</strong>
+            <small>Reorder review opened · 2m ago</small>
+          </div>
+        </div>
+        <figure class="ip-browser ip-browser-hero">
+          <div class="ip-browser-chrome">
+            <span></span><span></span><span></span>
+            <em>inventorypro.app/dashboard</em>
+          </div>
+          <div class="ip-dashboard-ui">
+            <aside class="ip-ui-sidebar">
+              <div class="ip-ui-logo">IP</div>
+              <nav aria-label="Dashboard mock navigation">
+                <b>Dashboard</b>
+                <span>Inventory</span>
+                <span>Suppliers</span>
+                <span>Orders</span>
+                <span>Reports</span>
+              </nav>
+            </aside>
+            <div class="ip-ui-main">
+              <div class="ip-ui-topbar">
+                <div>
+                  <small>Operations</small>
+                  <strong>Dashboard</strong>
+                </div>
+                <span>June · 18 warehouses</span>
+              </div>
+              <div class="ip-kpi-grid">
+                <div class="ip-kpi"><small>Total units</small><strong>2.4M</strong><em>+12%</em></div>
+                <div class="ip-kpi"><small>Active orders</small><strong>1,230</strong><em>+8%</em></div>
+                <div class="ip-kpi ip-kpi-warn"><small>Low stock</small><strong>37 SKUs</strong><em>Review</em></div>
+                <div class="ip-kpi"><small>Stock value</small><strong>$982K</strong><em>+15%</em></div>
+              </div>
+              <div class="ip-ui-panels">
+                <div class="ip-chart-card">
+                  <div class="ip-card-head"><strong>Top moving categories</strong><span>June</span></div>
+                  <div class="ip-bars" aria-hidden="true">
+                    <i class="ip-bar-42"></i><i class="ip-bar-73"></i><i class="ip-bar-58"></i><i class="ip-bar-34 is-hot"></i><i class="ip-bar-66"></i>
+                  </div>
+                </div>
+                <div class="ip-order-card">
+                  <div class="ip-card-head"><strong>Sales &amp; Orders</strong><span>1,305</span></div>
+                  <div class="ip-progress-row"><span>Completed</span><b class="ip-fill-86"></b><em>1,020</em></div>
+                  <div class="ip-progress-row"><span>Processing</span><b class="ip-fill-54"></b><em>200</em></div>
+                  <div class="ip-progress-row"><span>Returned</span><b class="ip-fill-18"></b><em>16</em></div>
+                </div>
+              </div>
+              <div class="ip-activity-table">
+                <div class="ip-table-head"><strong>Recent activities</strong><span>Filter</span></div>
+                <p><b>Order #INV-3045</b><span>Moved to processing</span><em>Processing</em></p>
+                <p><b>SKU-BTY203</b><span>30 units added to stock</span><em>Completed</em></p>
+                <p><b>Order #INV-3037</b><span>Cancelled by supplier</span><em class="is-danger">Cancelled</em></p>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <div class="ip-float-card ip-float-po">
+          <span class="ip-chip-icon">↗</span>
+          <div>
+            <strong>Reorder triggered</strong>
+            <small>PO-9407 · Northline Supply</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ip-trust" aria-label="Trusted by operations teams">
+    <div class="ip-shell ip-trust-row">
+      <div class="ip-wordmarks" aria-label="Customer wordmarks">
+        <span>Northline</span>
+        <span>Fieldstone</span>
+        <span>Meridian</span>
+        <span>Atlas Warehousing</span>
+        <span>BrightCart</span>
+      </div>
+      <strong>Tracking 2.4M units across 900 warehouses</strong>
+    </div>
+  </section>
+
+  <section class="ip-feature ip-stock" id="stock-tracking">
+    <div class="ip-shell ip-feature-grid">
+      <figure class="ip-browser ip-stock-frame">
+        <div class="ip-browser-chrome">
+          <span></span><span></span><span></span>
+          <em>inventorypro.app/stock-levels</em>
+        </div>
+        <div class="ip-stock-ui">
+          <div class="ip-stock-toolbar">
+            <strong>Stock levels</strong>
+            <div><span>All warehouses</span><span>Below threshold</span></div>
+          </div>
+          <div class="ip-stock-table" role="table" aria-label="Stock level tracking preview">
+            <div class="ip-stock-row ip-stock-row-head" role="row">
+              <span>Product</span><span>SKU</span><span>East</span><span>West</span><span>Status</span>
+            </div>
+            <div class="ip-stock-row" role="row"><span>Thermal Label Rolls</span><span>SKU-TLR-491</span><span>1,284</span><span>943</span><span class="is-ok">Healthy</span></div>
+            <div class="ip-stock-row is-low" role="row"><span>Bluetooth Scanner</span><span>SKU-BTS-037</span><span>12</span><span>8</span><span class="is-warn">Low stock</span></div>
+            <div class="ip-stock-row" role="row"><span>Poly Mailers 10x13</span><span>SKU-PM-219</span><span>5,870</span><span>4,441</span><span class="is-ok">Healthy</span></div>
+            <div class="ip-stock-row" role="row"><span>Safety Cutters</span><span>SKU-SFC-774</span><span>426</span><span>389</span><span class="is-watch">Watch</span></div>
+          </div>
+        </div>
+      </figure>
+      <div class="ip-copy-block">
+        <span class="ip-section-kicker">Stock tracking</span>
+        <h2>Watch stock move in real time.</h2>
+        <p>See per-warehouse counts, threshold rules, and trend signals in one operations view. InventoryPro makes slow-moving stock, hot products, and risky locations obvious before they become exceptions.</p>
+        <div class="ip-callouts">
+          <span>Per-warehouse counts</span>
+          <span>Threshold overrides</span>
+          <span>SKU trend sparklines</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ip-feature ip-alerts" id="alerts">
+    <div class="ip-shell ip-feature-grid ip-feature-grid-reverse">
+      <div class="ip-copy-block">
+        <span class="ip-section-kicker">Low-stock alerts</span>
+        <h2>Never run out again.</h2>
+        <p>Low-stock alerts flag exactly which product needs action, who supplies it, and how many units to reorder. Route critical notifications to managers or warehouse staff without flooding the whole team.</p>
+        <div class="ip-callouts">
+          <span>Auto reorder points</span>
+          <span>Supplier notifications</span>
+          <span>Escalation rules</span>
+        </div>
+      </div>
+      <div class="ip-phone-stage">
+        <figure class="ip-phone">
+          <div class="ip-phone-speaker"></div>
+          <div class="ip-alert-feed">
+            <div class="ip-phone-head"><strong>Alerts</strong><span>Now</span></div>
+            <article class="ip-alert-item is-urgent"><b>Bluetooth Scanner</b><p>12 current · 48 threshold</p><button type="button">Reorder now</button></article>
+            <article class="ip-alert-item"><b>Safety Cutters</b><p>389 current · 400 threshold</p><button type="button">Notify supplier</button></article>
+            <article class="ip-alert-item"><b>Label Rolls</b><p>943 current · 900 threshold</p><button type="button">Watch</button></article>
+            <article class="ip-alert-item"><b>Packing Tape</b><p>1,044 current · 1,100 threshold</p><button type="button">Create PO</button></article>
+          </div>
+        </figure>
+        <div class="ip-phone-float"><span class="ip-pulse-dot"></span><strong>Alert sent to warehouse lead</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ip-po" id="purchase-orders">
+    <div class="ip-shell">
+      <div class="ip-section-head">
+        <span class="ip-section-kicker">Purchase orders</span>
+        <h2>From reorder to received, one thread.</h2>
+        <p>Build purchase orders from low-stock signals, keep suppliers attached to every line item, and track approval, shipping, and receiving without leaving the inventory record.</p>
+      </div>
+      <div class="ip-bento">
+        <article class="ip-bento-panel ip-bento-main">
+          <div class="ip-card-head"><strong>PO-9407 · Northline Supply</strong><span>Draft</span></div>
+          <div class="ip-form-grid">
+            <label>Supplier <b>Northline Supply Co.</b></label>
+            <label>Expected <b>Jul 18</b></label>
+            <label>Warehouse <b>East DC</b></label>
+          </div>
+          <div class="ip-line-items">
+            <p><span>Bluetooth Scanner</span><b>72 units</b><em>$93.17</em></p>
+            <p><span>Safety Cutters</span><b>480 units</b><em>$4.91</em></p>
+            <p><span>Thermal Label Rolls</span><b>1,200 units</b><em>$2.37</em></p>
+          </div>
+          <button type="button">Send for approval</button>
+        </article>
+        <article class="ip-bento-panel ip-supplier-card">
+          <span class="ip-section-kicker">Supplier</span>
+          <h3>Northline Supply</h3>
+          <p>Lead time 7 days · 98.4% fulfillment</p>
+          <div class="ip-mini-meter"><span></span></div>
+        </article>
+        <article class="ip-bento-panel ip-timeline-card">
+          <span class="ip-section-kicker">Status</span>
+          <ol>
+            <li class="is-done">Draft created</li>
+            <li class="is-active">Approval pending</li>
+            <li>Sent to supplier</li>
+            <li>Received</li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="ip-reports" id="reports">
+    <div class="ip-shell ip-reports-stage">
+      <div class="ip-report-copy">
+        <span class="ip-section-kicker">Reports</span>
+        <h2>Reports that answer the next question.</h2>
+        <p>Turnover, valuation, supplier performance, and channel demand stay connected to the products and orders that created them.</p>
+      </div>
+      <figure class="ip-browser ip-report-frame">
+        <div class="ip-browser-chrome">
+          <span></span><span></span><span></span>
+          <em>inventorypro.app/reports</em>
+        </div>
+        <div class="ip-report-ui">
+          <div class="ip-report-toolbar"><strong>Inventory analytics</strong><span>Q2 · All channels</span></div>
+          <div class="ip-report-cards">
+            <div><small>Turnover</small><strong>6.8x</strong></div>
+            <div><small>Valuation</small><strong>$982.2K</strong></div>
+            <div><small>Sell-through</small><strong>78%</strong></div>
+          </div>
+          <div class="ip-analytics-grid">
+            <div class="ip-wide-chart"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="ip-donut"><span>1,305</span></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="ip-roles" id="roles">
+    <div class="ip-shell">
+      <div class="ip-section-head ip-section-head-center">
+        <span class="ip-section-kicker">Authentication &amp; roles</span>
+        <h2>Right access for every role.</h2>
+        <p>Give each team the controls they need — no more, no less.</p>
+      </div>
+      <div class="ip-role-grid">
+        <article class="ip-role-card">
+          <span class="ip-role-icon">A</span>
+          <h3>Admin</h3>
+          <ul><li>Manage users and roles</li><li>Approve order policies</li><li>View all reports</li></ul>
+        </article>
+        <article class="ip-role-card">
+          <span class="ip-role-icon">M</span>
+          <h3>Manager</h3>
+          <ul><li>Create purchase orders</li><li>Manage products</li><li>Review suppliers</li></ul>
+        </article>
+        <article class="ip-role-card">
+          <span class="ip-role-icon">W</span>
+          <h3>Warehouse Staff</h3>
+          <ul><li>Receive stock</li><li>Update counts</li><li>Resolve alerts</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="ip-cta" id="cta">
+    <div class="ip-shell ip-cta-inner">
+      <span class="ip-section-kicker">InventoryPro</span>
+      <h2>Get your inventory under control today.</h2>
+      <p>Start with your products, suppliers, and current stock counts. InventoryPro turns them into a live operations dashboard your team can trust.</p>
+      <div class="ip-cta-actions">
+        <a class="ip-cta-primary" href="/users/register">Start free</a>
+        <a class="ip-cta-secondary" href="mailto:demo@inventorypro.example">Book a demo</a>
+        <a class="ip-google ip-google-dark" href="/users/log-in"><span aria-hidden="true">G</span> Continue with Google</a>
+      </div>
+      <footer class="ip-footer">
+        <div><strong>InventoryPro</strong><span>SKU, supplier, and order clarity.</span></div>
+        <nav aria-label="Footer navigation">
+          <a href="#stock-tracking">Stock tracking</a>
+          <a href="#alerts">Alerts</a>
+          <a href="#purchase-orders">Orders</a>
+          <a href="#reports">Reports</a>
+        </nav>
+      </footer>
+    </div>
+  </section>
+</main>

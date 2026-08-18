@@ -4,31 +4,26 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="csrf-token" content={get_csrf_token()} />
-    <%!-- Plain path, NOT ~p: a digested root-level name (favicon-HASH.ico) fails
-          Plug.Static's first-segment `only` filter and 404s in prod. --%>
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <%!-- Preview deployments are ephemeral — never index them. (The Logen proxy
-          also sets X-Robots-Tag: noindex for preview hosts.) --%>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <%!-- Preview deployments are ephemeral — never index them. --%>
     <meta
       :if={System.get_env("LOGEN_ENVIRONMENT", "preview") == "preview"}
       name="robots"
       content="noindex"
     />
-    <.live_title default="Inventorypro">
+    <.live_title default="InventoryPro">
       {assigns[:page_title]}
     </.live_title>
-    <%!-- Self-referential canonical + og:url from the request (published apps are
-          always https). Renders only on the initial server render, where @conn is
-          available — exactly what crawlers and scrapers see. --%>
     <link :if={assigns[:conn]} rel="canonical" href={"https://" <> @conn.host <> @conn.request_path} />
     <meta
       :if={assigns[:conn]}
       property="og:url"
       content={"https://" <> @conn.host <> @conn.request_path}
     />
-    <%!-- SEO: set @page_description (and optionally @og_image) from your page's
-          assigns so search results and social shares look good. Each tag renders
-          only when its assign is present, so nothing empty is emitted. --%>
     <meta :if={assigns[:page_description]} name="description" content={assigns[:page_description]} />
     <meta :if={assigns[:page_title]} property="og:title" content={assigns[:page_title]} />
     <meta
