@@ -57,11 +57,11 @@ defmodule InventoryproWeb.UserAuth do
     |> redirect(to: ~p"/")
   end
 
-  @doc "Plug: assigns `:current_user` from the session (or remember-me cookie)."
+  @doc "Plug: assigns `:current_user` from email/password auth or Google session auth."
   def fetch_current_user(conn, _opts) do
     {user_token, conn} = ensure_user_token(conn)
     user = user_token && Accounts.get_user_by_session_token(user_token)
-    assign(conn, :current_user, user)
+    assign(conn, :current_user, user || conn.assigns[:current_user])
   end
 
   defp ensure_user_token(conn) do
@@ -98,7 +98,7 @@ defmodule InventoryproWeb.UserAuth do
       socket =
         socket
         |> Phoenix.LiveView.put_flash(:error, "You must log in to access this page.")
-        |> Phoenix.LiveView.redirect(to: ~p"/users/log-in")
+        |> Phoenix.LiveView.redirect(to: ~p"/login")
 
       {:halt, socket}
     end
@@ -134,9 +134,29 @@ defmodule InventoryproWeb.UserAuth do
     Phoenix.Component.assign_new(socket, :current_user, fn ->
       if token = session["user_token"] do
         Accounts.get_user_by_session_token(token)
+      else
+        normalize_session_user(session["current_user"])
       end
     end)
   end
+
+  defp normalize_session_user(%{"email" => email} = user) do
+    %{
+      id: nil,
+      email: email,
+      name: Map.get(user, "name"),
+      role: "user",
+      auth_provider: "google",
+      picture: Map.get(user, "picture"),
+      google_id: Map.get(user, "google_id")
+    }
+  end
+
+  defp normalize_session_user(%{email: _email} = user) do
+    Map.merge(%{id: nil, role: "user", auth_provider: "google"}, user)
+  end
+
+  defp normalize_session_user(_), do: nil
 
   @doc "Plug: bounce signed-in users away from login/register pages."
   def redirect_if_user_is_authenticated(conn, _opts) do
@@ -157,7 +177,7 @@ defmodule InventoryproWeb.UserAuth do
       conn
       |> put_flash(:error, "You must log in to access this page.")
       |> maybe_store_return_to()
-      |> redirect(to: ~p"/users/log-in")
+      |> redirect(to: ~p"/login")
       |> halt()
     end
   end

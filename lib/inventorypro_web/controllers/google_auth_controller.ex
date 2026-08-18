@@ -27,7 +27,7 @@ defmodule InventoryproWeb.GoogleAuthController do
         conn
         |> put_session(:session_token, token)
         |> put_session(:current_user, user)
-        |> redirect(to: ~p"/")
+        |> redirect(to: ~p"/dashboard")
 
       _ ->
         conn
