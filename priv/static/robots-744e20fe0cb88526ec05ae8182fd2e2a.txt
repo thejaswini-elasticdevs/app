@@ -1,0 +1,6 @@
+# See https://www.robotstxt.org/robotstxt.html for documentation.
+# Published apps are publicly indexable. Preview deployments are blocked from
+# indexing via the X-Robots-Tag/meta noindex set by the Logen platform.
+
+User-agent: *
+Allow: /

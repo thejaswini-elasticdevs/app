@@ -1,0 +1,78 @@
+<div class="grid min-h-screen lg:grid-cols-2">
+  <%!--
+    BRANDED PANEL — auto-themes to the app's palette via --brand / --brand-fg.
+    When you ACTIVATE auth, brand this properly (see the coding prompt): replace
+    the "Inventorypro" wordmark with the app name (or a logo), and rewrite the headline +
+    tagline to match the app's voice. Optionally swap the tonal blobs for a real
+    on-topic image via tool__search_photos. Hidden on small screens.
+  --%>
+  <div
+    class="relative hidden flex-col justify-between overflow-hidden p-10 lg:flex xl:p-14"
+    style="background-color: var(--brand, #171717); color: var(--brand-fg, #ffffff);"
+  >
+    <div class="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-current/10 blur-3xl">
+    </div>
+    <div class="pointer-events-none absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-current/10 blur-3xl">
+    </div>
+
+    <div class="relative z-10 flex items-center gap-3 text-lg font-bold tracking-tight">
+      <span class="grid h-9 w-9 place-items-center rounded-xl bg-current/15">
+        <.icon name="hero-sparkles" class="h-5 w-5" />
+      </span>
+      Inventorypro
+    </div>
+
+    <div class="relative z-10 max-w-md">
+      <h2 class="text-3xl font-bold leading-tight xl:text-4xl">Welcome back.</h2>
+      <p class="mt-4 text-base leading-relaxed text-current/80">
+        Sign in to pick up right where you left off.
+      </p>
+    </div>
+
+    <p class="relative z-10 text-sm text-current/60">Secure sign-in</p>
+  </div>
+
+  <%!-- FORM SIDE — inherits the app's themed <body> background + font. --%>
+  <div class="flex items-center justify-center px-6 py-12">
+    <div class="w-full max-w-sm">
+      <div class="mb-8 h-1.5 w-12 rounded-full lg:hidden" style="background-color: var(--brand, #171717);">
+      </div>
+
+      <.header>
+        Log in to your account
+        <:subtitle>Welcome back — enter your details below.</:subtitle>
+      </.header>
+
+      <div :if={@error_message} class="app-alert mt-6 mb-2" role="alert">
+        {@error_message}
+      </div>
+
+      <.form :let={f} for={%{}} as={:user} action={~p"/users/log-in"} class="mt-8 space-y-4">
+        <.input field={f[:email]} type="email" label="Email" autocomplete="username" required />
+        <.input
+          field={f[:password]}
+          type="password"
+          label="Password"
+          autocomplete="current-password"
+          required
+        />
+
+        <div class="flex items-center justify-between text-sm">
+          <label class="flex items-center gap-2">
+            <input type="checkbox" name="user[remember_me]" value="true" class="app-checkbox" />
+            Keep me logged in
+          </label>
+        </div>
+
+        <button type="submit" class="app-btn app-btn-primary w-full">
+          Log in <span aria-hidden="true">→</span>
+        </button>
+      </.form>
+
+      <p class="mt-8 text-center text-sm text-current/70">
+        Don't have an account?
+        <.link navigate={~p"/users/register"} class="font-semibold hover:underline">Register</.link>
+      </p>
+    </div>
+  </div>
+</div>

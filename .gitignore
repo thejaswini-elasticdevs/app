@@ -1,0 +1,37 @@
+_build/
+deps/
+priv/static/assets/
+priv/static/cache_manifest.json
+*.dump
+
+# Logen: private source copies of chat attachments. The agent reads/copies
+# these at build time; they are re-materialized from the brain on demand, so
+# they must never be committed (would leak user uploads into the published
+# repo). Files the app actually serves live under priv/static/media and ARE
+# committed.
+priv/logen/attachments/
+
+# Logen Desktop: the local-run recipe (`.logen/run.sh`) written by LocalRun so the
+# bundled dev server can boot. Per-machine artifacts — never committed, kept out of
+# `git status` so they can't make the tree look "dirty" and block the clean-tree-only
+# cloud→desktop pull. NOTE: exclude only the transient files, NOT all of `.logen/` —
+# `.logen/setup.sh` is a COMMITTED provisioning hook (the runtime install the container
+# sources at boot; see StartupScript.polyglot_prelude), so it must ride the branch.
+.logen/run.sh
+.logen/*.logenbak
+
+# Runtime state the app writes to its own workspace — never source, never synced.
+# A TRACKED file that the running app rewrites leaves the working tree permanently
+# dirty, and the cloud→desktop pull only fast-forwards a clean tree — so one
+# committed SQLite file silently blocks every future cloud change from arriving.
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite3-journal
+__pycache__/
+*.py[cod]
+.venv/
+venv/

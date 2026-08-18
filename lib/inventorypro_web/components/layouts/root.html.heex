@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content={get_csrf_token()} />
+    <%!-- Plain path, NOT ~p: a digested root-level name (favicon-HASH.ico) fails
+          Plug.Static's first-segment `only` filter and 404s in prod. --%>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <%!-- Preview deployments are ephemeral — never index them. (The Logen proxy
+          also sets X-Robots-Tag: noindex for preview hosts.) --%>
+    <meta
+      :if={System.get_env("LOGEN_ENVIRONMENT", "preview") == "preview"}
+      name="robots"
+      content="noindex"
+    />
+    <.live_title default="Inventorypro">
+      {assigns[:page_title]}
+    </.live_title>
+    <%!-- Self-referential canonical + og:url from the request (published apps are
+          always https). Renders only on the initial server render, where @conn is
+          available — exactly what crawlers and scrapers see. --%>
+    <link :if={assigns[:conn]} rel="canonical" href={"https://" <> @conn.host <> @conn.request_path} />
+    <meta
+      :if={assigns[:conn]}
+      property="og:url"
+      content={"https://" <> @conn.host <> @conn.request_path}
+    />
+    <%!-- SEO: set @page_description (and optionally @og_image) from your page's
+          assigns so search results and social shares look good. Each tag renders
+          only when its assign is present, so nothing empty is emitted. --%>
+    <meta :if={assigns[:page_description]} name="description" content={assigns[:page_description]} />
+    <meta :if={assigns[:page_title]} property="og:title" content={assigns[:page_title]} />
+    <meta
+      :if={assigns[:page_description]}
+      property="og:description"
+      content={assigns[:page_description]}
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta :if={assigns[:og_image]} property="og:image" content={assigns[:og_image]} />
+    <meta
+      name="twitter:card"
+      content={if assigns[:og_image], do: "summary_large_image", else: "summary"}
+    />
+    <link phx-track-static rel="stylesheet" href={~p"/assets/css/app.css"} />
+    <script phx-no-curly-interpolation defer phx-track-static type="text/javascript" src={~p"/assets/js/app.js"}>
+    </script>
+  </head>
+  <body>
+    {@inner_content}
+  </body>
+</html>

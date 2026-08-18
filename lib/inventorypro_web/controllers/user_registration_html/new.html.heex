@@ -1,0 +1,72 @@
+<div class="grid min-h-screen lg:grid-cols-2">
+  <%!--
+    BRANDED PANEL — auto-themes to the app's palette via --brand / --brand-fg.
+    When you ACTIVATE auth, brand this properly (see the coding prompt): replace
+    the "Inventorypro" wordmark with the app name (or a logo), and rewrite the headline +
+    tagline to sell the app. Optionally swap the tonal blobs for a real on-topic
+    image via tool__search_photos. Hidden on small screens.
+  --%>
+  <div
+    class="relative hidden flex-col justify-between overflow-hidden p-10 lg:flex xl:p-14"
+    style="background-color: var(--brand, #171717); color: var(--brand-fg, #ffffff);"
+  >
+    <div class="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-current/10 blur-3xl">
+    </div>
+    <div class="pointer-events-none absolute -right-20 -bottom-32 h-96 w-96 rounded-full bg-current/10 blur-3xl">
+    </div>
+
+    <div class="relative z-10 flex items-center gap-3 text-lg font-bold tracking-tight">
+      <span class="grid h-9 w-9 place-items-center rounded-xl bg-current/15">
+        <.icon name="hero-sparkles" class="h-5 w-5" />
+      </span>
+      Inventorypro
+    </div>
+
+    <div class="relative z-10 max-w-md">
+      <h2 class="text-3xl font-bold leading-tight xl:text-4xl">Get started today.</h2>
+      <p class="mt-4 text-base leading-relaxed text-current/80">
+        Create your account in seconds — no credit card required.
+      </p>
+    </div>
+
+    <p class="relative z-10 text-sm text-current/60">Join today</p>
+  </div>
+
+  <%!-- FORM SIDE — inherits the app's themed <body> background + font. --%>
+  <div class="flex items-center justify-center px-6 py-12">
+    <div class="w-full max-w-sm">
+      <div class="mb-8 h-1.5 w-12 rounded-full lg:hidden" style="background-color: var(--brand, #171717);">
+      </div>
+
+      <.header>
+        Create your account
+        <:subtitle>It only takes a moment to get started.</:subtitle>
+      </.header>
+
+      <.form :let={f} for={@changeset} as={:user} action={~p"/users/register"} class="mt-8 space-y-4">
+        <div :if={@changeset.action} class="app-alert mb-2" role="alert">
+          Please fix the errors below to continue.
+        </div>
+
+        <.input field={f[:name]} type="text" label="Name" autocomplete="name" />
+        <.input field={f[:email]} type="email" label="Email" autocomplete="username" required />
+        <.input
+          field={f[:password]}
+          type="password"
+          label="Password"
+          autocomplete="new-password"
+          required
+        />
+
+        <button type="submit" class="app-btn app-btn-primary mt-2 w-full">
+          Create account <span aria-hidden="true">→</span>
+        </button>
+      </.form>
+
+      <p class="mt-8 text-center text-sm text-current/70">
+        Already have an account?
+        <.link navigate={~p"/users/log-in"} class="font-semibold hover:underline">Log in</.link>
+      </p>
+    </div>
+  </div>
+</div>

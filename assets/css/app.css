@@ -1,0 +1,92 @@
+@import "tailwindcss" source(none);
+@source "../css";
+@source "../js";
+@source "../../lib/inventorypro_web";
+
+@plugin "../vendor/heroicons";
+
+/* Add variants based on LiveView classes */
+@custom-variant phx-click-loading (.phx-click-loading&, .phx-click-loading &);
+@custom-variant phx-submit-loading (.phx-submit-loading&, .phx-submit-loading &);
+@custom-variant phx-change-loading (.phx-change-loading&, .phx-change-loading &);
+
+/* Make LiveView wrapper divs transparent for layout */
+[data-phx-session], [data-phx-teleported-src] { display: contents }
+
+/* ============================================================================
+   COMPONENT DESIGN SYSTEM — this is the one place to control how the app looks.
+   core_components.ex references these `.app-*` classes, so editing a rule here
+   restyles that component EVERYWHERE at once (every button, input, table, …).
+   To restyle a single instance instead, pass `class` to the component.
+
+   Defaults derive from the inherited text color (`currentColor`) so they adapt
+   to a light OR dark page background automatically — no theme switch needed.
+   The BRAND accent (primary buttons, checkboxes, focus) reads `--brand` /
+   `--brand-fg`, so setting those two variables ONCE in your app.css `:root`
+   themes every built-in component (auth, settings, notifications, …) to match
+   your palette — no per-page restyling. They fall back to a neutral near-black
+   if unset. These are plain Tailwind via @apply (no daisyUI). Edit freely.
+   ============================================================================ */
+
+/* Brand tokens — override these in your own app.css :root to theme every
+   .app-* component at once. Defaults are a neutral near-black (NOT indigo). */
+:root {
+  --brand: #171717;
+  --brand-fg: #ffffff;
+}
+
+@layer components {
+  /* ── Forms ─────────────────────────────────────────────────────────────── */
+  .app-label { @apply block text-sm font-medium mb-1.5; }
+
+  .app-input,
+  .app-select,
+  .app-textarea {
+    @apply mt-1 block w-full rounded-xl border border-current/20 bg-current/5 px-3.5 py-2.5
+           text-inherit placeholder:text-current/40 shadow-sm transition duration-200
+           focus:border-current/50 focus:outline-none focus:ring-2 focus:ring-current/20
+           disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .app-input-error { @apply border-red-500/70 focus:border-red-500 focus:ring-red-500/30; }
+
+  .app-checkbox {
+    @apply h-4 w-4 rounded border-current/40 focus:ring-2 focus:ring-current/30;
+    accent-color: var(--brand, #171717);
+  }
+
+  .app-field-error { @apply mt-1.5 flex items-center gap-2 text-sm text-red-600; }
+
+  /* ── Buttons ───────────────────────────────────────────────────────────── */
+  .app-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
+           transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-current/30
+           active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .app-btn-primary {
+    background-color: var(--brand, #171717);
+    color: var(--brand-fg, #ffffff);
+    @apply shadow-sm hover:shadow-md;
+  }
+  .app-btn-primary:hover { filter: brightness(0.92); }
+  .app-btn-soft { @apply border border-current/20 bg-current/5 hover:bg-current/10; }
+
+  /* ── Surfaces ──────────────────────────────────────────────────────────── */
+  .app-card { @apply rounded-2xl border border-current/10 bg-current/5 p-6 shadow-md; }
+
+  /* ── Tables ────────────────────────────────────────────────────────────── */
+  .app-table { @apply w-full text-left text-sm; }
+  .app-table th { @apply px-3 py-2 font-semibold border-b border-current/15; }
+  .app-table td { @apply px-3 py-2 border-b border-current/10; }
+  .app-table tbody tr:nth-child(even) { @apply bg-current/5; }
+
+  /* ── Lists ─────────────────────────────────────────────────────────────── */
+  .app-list { @apply divide-y divide-current/10; }
+  .app-list-row { @apply flex items-center gap-4 py-3; }
+
+  /* ── Alerts / flash toasts ─────────────────────────────────────────────── */
+  .app-toast { @apply fixed top-4 right-4 z-50 flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-2; }
+  .app-alert { @apply flex items-start gap-3 rounded-lg border px-4 py-3 text-sm text-inherit shadow-lg; }
+  .app-alert-info { @apply border-sky-500/40 bg-sky-500/10; }
+  .app-alert-error { @apply border-red-500/40 bg-red-500/10; }
+}
