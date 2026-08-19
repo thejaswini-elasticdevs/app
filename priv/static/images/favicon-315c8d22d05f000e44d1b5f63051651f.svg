@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="InventoryPro icon">
+  <defs>
+    <linearGradient id="g" x1="10" y1="8" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22C55E" />
+      <stop offset="0.56" stop-color="#16A34A" />
+      <stop offset="1" stop-color="#166534" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#064E3B" />
+  <path d="M15 18.5C15 16.57 16.57 15 18.5 15h27C47.43 15 49 16.57 49 18.5v27c0 1.93-1.57 3.5-3.5 3.5h-27A3.5 3.5 0 0 1 15 45.5v-27Z" fill="url(#g)" />
+  <path d="M23 24h18v5H23v-5Zm0 10h18v5H23v-5Z" fill="white" opacity=".94" />
+  <path d="M19 20h26v4H19v-4Zm0 20h26v4H19v-4Z" fill="#BBF7D0" opacity=".9" />
+</svg>
