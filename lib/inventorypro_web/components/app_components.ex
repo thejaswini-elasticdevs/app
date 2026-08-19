@@ -17,7 +17,7 @@ defmodule InventoryproWeb.AppComponents do
       <header class="sticky top-0 z-30 border-b border-[#e3e8ee]/90 bg-white/90 backdrop-blur-xl">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <a href={~p"/dashboard"} class="flex items-center gap-3">
-            <span class="grid size-9 place-items-center rounded-xl bg-[#533afd] text-sm font-bold text-white shadow-lg shadow-indigo-500/20">IP</span>
+            <span class="grid size-9 place-items-center rounded-xl bg-[#16a34a] text-sm font-bold text-white shadow-lg shadow-emerald-500/20">IP</span>
             <span class="hidden text-lg font-medium tracking-[-0.2px] text-[#0d253d] sm:block">{@title}</span>
           </a>
 
@@ -37,7 +37,7 @@ defmodule InventoryproWeb.AppComponents do
             <.link href={~p"/users/settings"} class="hidden rounded-full border border-[#e3e8ee] bg-white px-3 py-2 text-sm text-[#273951] sm:inline-flex">
               {@current_user.name || @current_user.email}
             </.link>
-            <.link href={~p"/users/log-out"} method="delete" class="grid size-10 place-items-center rounded-full bg-[#1c1e54] text-white" title="Log out">
+            <.link href={~p"/users/log-out"} method="delete" class="grid size-10 place-items-center rounded-full bg-[#064e3b] text-white" title="Log out">
               <.icon name="hero-arrow-right-on-rectangle" class="size-5" />
             </.link>
           </div>

@@ -32,17 +32,17 @@ defmodule InventoryproWeb.DashboardLive do
     ~H"""
     <.shell current_user={@current_user} flash={@flash}>
       <div class="space-y-8">
-        <section class="overflow-hidden rounded-3xl bg-[#1c1e54] p-6 text-white shadow-2xl shadow-indigo-950/20 sm:p-8">
+        <section class="overflow-hidden rounded-3xl bg-[#064e3b] p-6 text-white shadow-2xl shadow-emerald-950/20 sm:p-8">
           <div class="grid gap-6 lg:grid-cols-[1.2fr_.8fr] lg:items-end">
             <div>
-              <p class="text-xs font-medium uppercase tracking-[0.18em] text-[#b9b9f9]">Admin dashboard</p>
+              <p class="text-xs font-medium uppercase tracking-[0.18em] text-[#bbf7d0]">Admin dashboard</p>
               <h1 class="mt-3 text-4xl font-light tracking-[-1px] sm:text-5xl">Inventory command center</h1>
               <p class="mt-4 max-w-2xl text-base font-light text-white/70">Monitor stock health, active purchase orders, low-stock alerts, suppliers, and role access from one operational surface.</p>
             </div>
             <div class="rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur">
               <p class="text-sm text-white/60">Signed in as</p>
               <p class="mt-1 font-medium">{@current_user.name || @current_user.email}</p>
-              <span class="mt-3 inline-flex rounded-full bg-[#533afd] px-3 py-1 text-xs font-medium">{role_label(@current_user.role)}</span>
+              <span class="mt-3 inline-flex rounded-full bg-[#16a34a] px-3 py-1 text-xs font-medium">{role_label(@current_user.role)}</span>
             </div>
           </div>
         </section>
@@ -83,7 +83,7 @@ defmodule InventoryproWeb.DashboardLive do
               <article :for={po <- @summary.recent_orders} class="rounded-xl border border-[#e3e8ee] p-4">
                 <div class="flex items-center justify-between gap-3">
                   <p class="font-medium">{po.po_number}</p>
-                  <span class="rounded-full bg-[#b9b9f9]/40 px-3 py-1 text-xs font-medium text-[#4434d4]">{String.replace(po.status, "_", " ")}</span>
+                  <span class="rounded-full bg-[#b9b9f9]/40 px-3 py-1 text-xs font-medium text-[#15803d]">{String.replace(po.status, "_", " ")}</span>
                 </div>
                 <p class="mt-1 text-sm text-[#64748d]">{po.supplier && po.supplier.name}</p>
               </article>

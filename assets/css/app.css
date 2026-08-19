@@ -14,14 +14,14 @@
 [data-phx-session], [data-phx-teleported-src] { display: contents }
 
 :root {
-  --brand: #533afd;
+  --brand: #16a34a;
   --brand-fg: #ffffff;
   --primary: #533afd;
-  --primary-deep: #4434d4;
-  --primary-press: #2e2b8c;
-  --primary-soft: #665efd;
-  --primary-bg-subdued-hover: #b9b9f9;
-  --brand-dark-900: #1c1e54;
+  --primary-deep: #15803d;
+  --primary-press: #166534;
+  --primary-soft: #22c55e;
+  --primary-bg-subdued-hover: #bbf7d0;
+  --brand-dark-900: #064e3b;
   --ink: #0d253d;
   --ink-secondary: #273951;
   --ink-mute: #64748d;
@@ -33,9 +33,9 @@
   --hairline: #e3e8ee;
   --hairline-input: #a8c3de;
   --ruby: #ea2261;
-  --magenta: #f96bee;
+  --magenta: #84cc16;
   --lemon: #9b6829;
-  --shadow-blue: #003770;
+  --shadow-blue: #14532d;
   --font-brand: "Hanken Grotesk", "SF Pro Display", system-ui, -apple-system, sans-serif;
   --radius-xs: 4px;
   --radius-sm: 6px;
@@ -144,7 +144,7 @@ img, svg { max-width: 100%; }
     radial-gradient(circle at 10% 16%, rgba(249, 107, 238, .42), transparent 18rem),
     radial-gradient(circle at 58% 10%, rgba(83, 58, 253, .5), transparent 24rem),
     radial-gradient(circle at 94% 22%, rgba(185, 185, 249, .22), transparent 18rem),
-    linear-gradient(135deg, #141741 0%, #1c1e54 46%, #10223f 100%);
+    linear-gradient(135deg, #052e2b 0%, #064e3b 46%, #083f35 100%);
   position: relative;
   isolation: isolate;
 }

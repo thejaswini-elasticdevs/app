@@ -48,8 +48,8 @@ defmodule InventoryproWeb.UserSettingsLive do
     ~H"""
     <.shell current_user={@current_user} flash={@flash}>
       <div class="mx-auto max-w-3xl space-y-6">
-        <section class="rounded-3xl bg-[#1c1e54] p-6 text-white sm:p-8">
-          <p class="text-xs font-medium uppercase tracking-[0.18em] text-[#b9b9f9]">Account settings</p>
+        <section class="rounded-3xl bg-[#064e3b] p-6 text-white sm:p-8">
+          <p class="text-xs font-medium uppercase tracking-[0.18em] text-[#bbf7d0]">Account settings</p>
           <h1 class="mt-3 text-4xl font-light tracking-[-0.9px]">Profile and password</h1>
           <p class="mt-3 text-white/70">Keep your InventoryPro identity current for alerts, approvals and role access.</p>
         </section>

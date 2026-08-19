@@ -23,7 +23,7 @@ defmodule InventoryproWeb.SuppliersLive do
     <.shell current_user={@current_user} flash={@flash}>
       <div class="grid gap-6 xl:grid-cols-[1fr_360px]">
         <section class="rounded-2xl border border-[#e3e8ee] bg-white p-6 shadow-sm">
-          <p class="text-xs font-medium uppercase tracking-[0.18em] text-[#533afd]">Supplier management</p>
+          <p class="text-xs font-medium uppercase tracking-[0.18em] text-[#16a34a]">Supplier management</p>
           <h1 class="mt-2 text-4xl font-light tracking-[-0.9px]">Suppliers</h1>
           <p class="mt-2 text-[#64748d]">Keep contact details, lead times, and purchase order volume attached to each supplier.</p>
           <div class="mt-6 grid gap-4 md:grid-cols-2">
@@ -51,7 +51,7 @@ defmodule InventoryproWeb.SuppliersLive do
             <.field name="supplier[email]" label="Email" type="email" placeholder="orders@northline.example" />
             <.field name="supplier[phone]" label="Phone" placeholder="+1 555 0184" />
             <.field name="supplier[lead_time_days]" label="Lead time days" type="number" placeholder="7" />
-            <button class="min-h-11 w-full rounded-full bg-[#533afd] px-4 py-2 font-medium text-white hover:bg-[#2e2b8c]">Add supplier</button>
+            <button class="min-h-11 w-full rounded-full bg-[#533afd] px-4 py-2 font-medium text-white hover:bg-[#166534]">Add supplier</button>
           </form>
         </aside>
       </div>

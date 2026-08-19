@@ -12,8 +12,8 @@ defmodule InventoryproWeb.ReportsLive do
     ~H"""
     <.shell current_user={@current_user} flash={@flash}>
       <div class="space-y-6">
-        <section class="rounded-3xl bg-[#1c1e54] p-6 text-white shadow-2xl shadow-indigo-950/20 sm:p-8">
-          <p class="text-xs font-medium uppercase tracking-[0.18em] text-[#b9b9f9]">Reports & analytics</p>
+        <section class="rounded-3xl bg-[#064e3b] p-6 text-white shadow-2xl shadow-emerald-950/20 sm:p-8">
+          <p class="text-xs font-medium uppercase tracking-[0.18em] text-[#bbf7d0]">Reports & analytics</p>
           <h1 class="mt-3 text-4xl font-light tracking-[-1px] sm:text-5xl">Reports that answer the next question.</h1>
           <p class="mt-4 max-w-2xl text-base font-light text-white/70">Inventory valuation, stock risk, supplier coverage, and purchase order throughput stay connected to the operational records behind them.</p>
         </section>
@@ -32,7 +32,7 @@ defmodule InventoryproWeb.ReportsLive do
               <div :if={@report.categories == []} class="rounded-xl border border-dashed border-[#e3e8ee] p-8 text-center text-[#64748d]">No product categories to report yet.</div>
               <div :for={{category, count, units} <- @report.categories} class="rounded-xl border border-[#e3e8ee] p-4">
                 <div class="flex justify-between gap-4"><p class="font-medium text-[#0d253d]">{category}</p><span class="text-sm text-[#64748d]">{count} SKUs · {units} units</span></div>
-                <div class="mt-3 h-3 overflow-hidden rounded-full bg-[#edf0fb]"><span class="block h-full rounded-full bg-[#533afd]" style={"width: #{min(units, 100)}%"}></span></div>
+                <div class="mt-3 h-3 overflow-hidden rounded-full bg-[#edf0fb]"><span class="block h-full rounded-full bg-[#16a34a]" style={"width: #{min(units, 100)}%"}></span></div>
               </div>
             </div>
           </div>
@@ -40,7 +40,7 @@ defmodule InventoryproWeb.ReportsLive do
           <div class="rounded-2xl border border-[#e3e8ee] bg-white p-6 shadow-sm">
             <h2 class="text-2xl font-light tracking-[-0.4px]">Operations mix</h2>
             <div class="mt-8 grid place-items-center">
-              <div class="relative grid size-56 place-items-center rounded-full" style="background: conic-gradient(#533afd 0 58%, #b9b9f9 58% 76%, #edf0fb 76% 100%);">
+              <div class="relative grid size-56 place-items-center rounded-full" style="background: conic-gradient(#16a34a 0 58%, #bbf7d0 58% 76%, #ecfdf5 76% 100%);">
                 <div class="grid size-32 place-items-center rounded-full bg-white text-center">
                   <strong class="text-3xl font-light tracking-[-0.5px]">{@report.order_count}</strong>
                   <span class="text-xs text-[#64748d]">purchase orders</span>

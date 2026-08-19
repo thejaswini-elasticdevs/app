@@ -30,14 +30,14 @@ defmodule InventoryproWeb.NotificationLive do
     ~H"""
     <.shell current_user={@current_user} flash={@flash}>
       <div class="mx-auto max-w-3xl space-y-6">
-        <section class="rounded-3xl bg-[#1c1e54] p-6 text-white sm:p-8">
+        <section class="rounded-3xl bg-[#064e3b] p-6 text-white sm:p-8">
           <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p class="text-xs font-medium uppercase tracking-[0.18em] text-[#b9b9f9]">Notifications</p>
+              <p class="text-xs font-medium uppercase tracking-[0.18em] text-[#bbf7d0]">Notifications</p>
               <h1 class="mt-3 text-4xl font-light tracking-[-0.9px]">Operations feed</h1>
               <p class="mt-3 text-white/70">Low-stock alerts, order approvals, and supplier events appear here.</p>
             </div>
-            <button type="button" phx-click="read_all" class="rounded-full bg-white px-4 py-2 text-sm font-medium text-[#533afd]">Mark all read</button>
+            <button type="button" phx-click="read_all" class="rounded-full bg-white px-4 py-2 text-sm font-medium text-[#16a34a]">Mark all read</button>
           </div>
         </section>
 

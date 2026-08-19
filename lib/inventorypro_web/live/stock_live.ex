@@ -30,7 +30,7 @@ defmodule InventoryproWeb.StockLive do
         <section class="rounded-2xl border border-[#e3e8ee] bg-white p-6 shadow-sm">
           <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p class="text-xs font-medium uppercase tracking-[0.18em] text-[#533afd]">Stock level tracking</p>
+              <p class="text-xs font-medium uppercase tracking-[0.18em] text-[#16a34a]">Stock level tracking</p>
               <h1 class="mt-2 text-4xl font-light tracking-[-0.9px]">Stock matrix</h1>
               <p class="mt-2 text-[#64748d]">Update counts, search by product or warehouse, and catch reorder risks.</p>
             </div>
@@ -54,7 +54,7 @@ defmodule InventoryproWeb.StockLive do
                     <form phx-submit="adjust" class="flex min-w-44 gap-2">
                       <input type="hidden" name="stock_item_id" value={item.id} />
                       <input type="number" name="quantity" value={item.quantity} min="0" class="min-h-10 w-24 rounded-xl border border-[#e3e8ee] px-3" />
-                      <button class="rounded-full bg-[#1c1e54] px-3 py-2 text-sm text-white">Save</button>
+                      <button class="rounded-full bg-[#064e3b] px-3 py-2 text-sm text-white">Save</button>
                     </form>
                   </td>
                 </tr>

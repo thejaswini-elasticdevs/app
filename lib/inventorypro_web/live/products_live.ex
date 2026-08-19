@@ -34,7 +34,7 @@ defmodule InventoryproWeb.ProductsLive do
         <section class="rounded-2xl border border-[#e3e8ee] bg-white p-6 shadow-sm">
           <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p class="text-xs font-medium uppercase tracking-[0.18em] text-[#533afd]">Product management</p>
+              <p class="text-xs font-medium uppercase tracking-[0.18em] text-[#16a34a]">Product management</p>
               <h1 class="mt-2 text-4xl font-light tracking-[-0.9px]">Products</h1>
               <p class="mt-2 text-[#64748d]">Search, filter, and monitor SKU-level health.</p>
             </div>
@@ -82,7 +82,7 @@ defmodule InventoryproWeb.ProductsLive do
             <.field name="product[unit_cost]" label="Unit cost" type="number" step="0.01" placeholder="93.17" />
             <.field name="product[quantity]" label="Starting quantity" type="number" placeholder="12" />
             <.field name="product[reorder_threshold]" label="Reorder threshold" type="number" placeholder="48" required />
-            <button class="min-h-11 w-full rounded-full bg-[#533afd] px-4 py-2 font-medium text-white hover:bg-[#2e2b8c]">Add product</button>
+            <button class="min-h-11 w-full rounded-full bg-[#533afd] px-4 py-2 font-medium text-white hover:bg-[#166534]">Add product</button>
           </form>
         </aside>
       </div>

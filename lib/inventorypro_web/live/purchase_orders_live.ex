@@ -40,7 +40,7 @@ defmodule InventoryproWeb.PurchaseOrdersLive do
     <.shell current_user={@current_user} flash={@flash}>
       <div class="grid gap-6 xl:grid-cols-[1fr_380px]">
         <section class="rounded-2xl border border-[#e3e8ee] bg-white p-6 shadow-sm">
-          <p class="text-xs font-medium uppercase tracking-[0.18em] text-[#533afd]">Purchase order system</p>
+          <p class="text-xs font-medium uppercase tracking-[0.18em] text-[#16a34a]">Purchase order system</p>
           <h1 class="mt-2 text-4xl font-light tracking-[-0.9px]">Purchase orders</h1>
           <p class="mt-2 text-[#64748d]">Move from reorder signal to received stock without losing the supplier thread.</p>
           <div class="mt-6 space-y-4">
@@ -51,7 +51,7 @@ defmodule InventoryproWeb.PurchaseOrdersLive do
                   <h2 class="text-xl font-light tracking-[-0.3px] text-[#0d253d]">{po.po_number}</h2>
                   <p class="mt-1 text-sm text-[#64748d]">{po.supplier && po.supplier.name} · expected {po.expected_on || "not set"}</p>
                 </div>
-                <span class="rounded-full bg-white px-3 py-1 text-xs font-medium text-[#4434d4]">{String.replace(po.status, "_", " ")}</span>
+                <span class="rounded-full bg-white px-3 py-1 text-xs font-medium text-[#15803d]">{String.replace(po.status, "_", " ")}</span>
               </div>
               <div class="mt-4 divide-y divide-[#e3e8ee] rounded-xl bg-white px-4">
                 <p :for={item <- po.items} class="grid grid-cols-[1fr_auto_auto] gap-3 py-3 text-sm"><span>{item.product && item.product.name}</span><b>{item.quantity_ordered} units</b><em class="not-italic text-[#64748d]">{Inventory.money(item.unit_cost)}</em></p>
@@ -59,7 +59,7 @@ defmodule InventoryproWeb.PurchaseOrdersLive do
               <div class="mt-4 flex flex-wrap gap-2">
                 <button :if={po.status == "draft"} phx-click="status" phx-value-id={po.id} phx-value-status="ordered" class="rounded-full bg-[#533afd] px-4 py-2 text-sm font-medium text-white">Mark ordered</button>
                 <button :if={po.status in ["draft", "ordered"]} phx-click="status" phx-value-id={po.id} phx-value-status="cancelled" class="rounded-full border border-[#e3e8ee] bg-white px-4 py-2 text-sm">Cancel</button>
-                <button :if={po.status == "ordered"} phx-click="receive" phx-value-id={po.id} class="rounded-full bg-[#1c1e54] px-4 py-2 text-sm font-medium text-white">Receive stock</button>
+                <button :if={po.status == "ordered"} phx-click="receive" phx-value-id={po.id} class="rounded-full bg-[#064e3b] px-4 py-2 text-sm font-medium text-white">Receive stock</button>
               </div>
             </article>
           </div>
@@ -76,7 +76,7 @@ defmodule InventoryproWeb.PurchaseOrdersLive do
             <.field name="po[unit_cost]" label="Unit cost" type="number" step="0.01" placeholder="93.17" required />
             <.field name="po[expected_on]" label="Expected date" type="date" />
             <label class="block text-sm font-medium">Notes<textarea name="po[notes]" class="mt-1 min-h-24 w-full rounded-xl border border-[#e3e8ee] px-4 py-3" placeholder="Supplier confirmed partial shipment."></textarea></label>
-            <button class="min-h-11 w-full rounded-full bg-[#533afd] px-4 py-2 font-medium text-white hover:bg-[#2e2b8c]">Create purchase order</button>
+            <button class="min-h-11 w-full rounded-full bg-[#533afd] px-4 py-2 font-medium text-white hover:bg-[#166534]">Create purchase order</button>
           </form>
         </aside>
       </div>
